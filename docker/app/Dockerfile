@@ -32,5 +32,11 @@ RUN composer install --no-interaction --optimize-autoloader \
     && chown -R www-data:www-data /var/www \
     && chmod -R 755 /var/www/storage /var/www/bootstrap/cache
 
+# Entrypoint : réinstalle vendor/ si absent (cas prod, bind-mount de l'hôte),
+# recrée le squelette storage/ et fixe les droits, avant de lancer la commande.
+COPY docker/app/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 EXPOSE 9000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["php-fpm"]

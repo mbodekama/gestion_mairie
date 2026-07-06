@@ -70,6 +70,10 @@ services:
         container_name: sys_gestion_worker
         restart: unless-stopped
         working_dir: /var/www
+        environment:
+            # Le worker n'installe pas vendor/ lui-même : il attend que l'app
+            # (sys_gestion_app) ait terminé le composer install au 1er démarrage.
+            APP_ROLE: worker
         command: php artisan queue:work redis --tries=3 --backoff=10 --max-time=3600 --sleep=3
         volumes:
             - ./:/var/www
