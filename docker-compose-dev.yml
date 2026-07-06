@@ -13,6 +13,7 @@ services:
       - ./:/var/www
     networks:
       - sys_gestion_network
+      - maildev_lan
     depends_on:
       - sys_gestion_postgres
       - sys_gestion_redis
@@ -33,20 +34,6 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.sys_gestion.rule=Host(`sys-gestion.localhost`)"
       - "traefik.http.routers.sys_gestion.entrypoints=web"
-      - "traefik.docker.network=traefik"
-
-  sys_gestion_maildev:
-    image: maildev/maildev
-    container_name: sys_gestion_maildev
-    restart: unless-stopped
-    networks:
-      - sys_gestion_network
-      - traefik
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.sys_gestion_maildev.rule=Host(`mail.sys-gestion.localhost`)"
-      - "traefik.http.routers.sys_gestion_maildev.entrypoints=web"
-      - "traefik.http.services.sys_gestion_maildev.loadbalancer.server.port=1080"
       - "traefik.docker.network=traefik"
 
   sys_gestion_postgres:
@@ -88,6 +75,7 @@ services:
       - ./:/var/www
     networks:
       - sys_gestion_network
+      - maildev_lan
     depends_on:
       - sys_gestion_postgres
       - sys_gestion_redis
@@ -96,6 +84,8 @@ networks:
   sys_gestion_network:
     driver: bridge
   traefik:
+    external: true
+  maildev_lan:
     external: true
 
 volumes:

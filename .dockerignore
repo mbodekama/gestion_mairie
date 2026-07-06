@@ -1,0 +1,28 @@
+# Dépendances et artefacts reconstruits dans l'image (composer install) ou montés en volume
+/vendor
+/node_modules
+
+# Données d'exécution : montées via volume (./:/var/www) au runtime, recréées au build
+/storage
+
+# Build front et assets compilés
+/public/build
+/public/hot
+/public/storage
+
+# VCS et configuration locale
+/.git
+/.github
+/.idea
+/.vscode
+/.zed
+
+# Environnement et secrets
+.env
+.env.*
+auth.json
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,326 @@
+[33mcommit 723ea5a685c8e4457b01ae1a27d811b7c15ab8ef[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 21 17:27:12 2026 +0000
+
+    Gestion des roles et permissions
+
+[33mcommit 39adf58aff4c236b37b47a66f4803fc3f4bea092[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sat Jun 20 10:15:11 2026 +0000
+
+    Modification de objectif de recouvrement
+
+[33mcommit 368ca8d4c2fcfc13f45acf765409261ed23a0ce0[m[33m ([m[1;32mfeat/campagnes-mails-groupes[m[33m)[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 07:17:26 2026 +0000
+
+    Ajoute les campagnes de mails groupés aux contribuables
+    
+    Nouveau menu « Mails groupé » dans la section Contribuable, gardé par une
+    permission dédiée CONTRIB_MAILS (rôles ADMIN, ADMIN_FISC, AGENT_RECENS).
+    
+    - Composition d'une campagne : ciblage par le filtre contribuable (réutilisé),
+      aperçu des destinataires ayant un e-mail, objet/message et date prévue d'envoi.
+    - Planification : la campagne est enregistrée (table campagne_mail) et l'envoi
+      est porté par un job différé (EnvoyerCampagneMail) déclenché à l'échéance par
+      le worker ; statut EN_ATTENTE → EN_COURS → ENVOYE.
+    - Les courriels sont mis en file (mailable ShouldQueue, un job par destinataire).
+    - Index : datatable des campagnes (n° d'ordre, cibles, sujet, dates, statut)
+      avec filtre (sujet, plage de dates prévues, statut).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 9579e73712a61e1ae41519d8edc1a36787004cb9[m
+Merge: 73dc719 c1c1f0d
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 01:13:06 2026 +0000
+
+    Merge: dépréciation utilisateur, lien users↔agent, notifications contrôle, stats calibrées
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit c1c1f0d597bab156b34361b6ead9245e1874ddb8[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 01:13:01 2026 +0000
+
+    Ajoute les statistiques calibrées (pilotage)
+    
+    StatistiqueCalibreeService + StatistiqueCalibreeRequest, actions calibree /
+    calibreeGenerer du StatistiqueController, vue dédiée et accès depuis le
+    tableau de bord.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 4c82c86a85a6dd8918e683cfa8ccd8bee255f1e2[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 00:58:26 2026 +0000
+
+    Câble la cloche de notifications dans le bandeau
+    
+    Remplace le dropdown de notifications statique du layout par les
+    unreadNotifications de l'utilisateur (lien vers la cible, indicateur de
+    compteur, « tout marquer comme lu »). Embarque aussi deux liens de nav
+    vers les statistiques calibrées (travail en cours).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit e514eea5945e268d82f5243699fabab76bf061f3[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 00:57:24 2026 +0000
+
+    Ajoute les notifications in-app de transition de contrôle fiscal
+    
+    Notification queued (Redis) TransitionControleNotification, canal database,
+    émise par ControleWorkflowService après commit de la transition vers les
+    comptes de l'agent instructeur et les superviseurs de contrôle (hors acteur).
+    Ajoute la table notifications, le NotificationController (lire / tout-lire)
+    et ses routes, et un worker queue:work dans les deux docker-compose.
+    Le câblage de la cloche dans le layout est livré séparément (fichier partagé
+    avec des modifs calibree en cours).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 533b99f2123b1f5ce61d0ae4b9832a570e865625[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 00:47:13 2026 +0000
+
+    Relie les comptes users aux agents (agent_id) et expose le rattachement
+    
+    Ajoute users.agent_id (FK agent, nullOnDelete) avec relations User->agent()
+    et Agent->utilisateurs(). Rétablit l'affichage des comptes rattachés sur les
+    écrans agent (carte « Compte utilisateur », colonne, garde-fou de suppression)
+    désormais fondés sur User. Rend le rattachement assignable via la Resource
+    Filament Utilisateurs (formulaire name/email/agent + page d'édition).
+    Prépare le ciblage hiérarchique des notifications (user->agent->superieur).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit b50b23b55aa62ded881fd4b3d9a8302a6ebea160[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Fri Jun 19 00:42:41 2026 +0000
+
+    Finalise la dépréciation de la table utilisateur au profit de users
+    
+    Repointe les dernières FK résiduelles (journal_connexion, audit_log) vers
+    users(id), supprime la table utilisateur (jamais alimentée) et le modèle
+    Eloquent associé. Aligne les relations AuditLog/JournalConnexion sur User
+    et découple Agent des comptes (relation utilisateurs, garde-fou de
+    suppression et carte « Compte utilisateur » retirés). Fait suite à
+    redirect_audit_fk_to_users.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 73dc7198163635ccd6837a78b65f2fcde53f20d5[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Thu Jun 18 05:52:04 2026 +0000
+
+    Ajout de vue
+
+[33mcommit de1513c1c352c539069d54c4b1868c0613f0609d[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Thu Jun 18 05:51:03 2026 +0000
+
+    Modif dash
+
+[33mcommit c2f0be284891d529791324c5e818036817110be1[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Wed Jun 17 18:57:28 2026 +0000
+
+    Corrige le débordement SQL des contribuables et centralise la validation
+    
+    Les règles de validation de ContribuableController étaient plus permissives
+    que les colonnes de la table contribuable (ex. numero_compte max:50 vs
+    varchar(12)), provoquant une erreur 500 SQLSTATE[22001] au lieu d'un message
+    de validation propre.
+    
+    - Aligne toutes les tailles max: sur le schéma (migration 2026_06_08_000005)
+    - Extrait la validation dans ContribuableRequest (Form Request partagée
+      création/mise à jour, patron AgentRequest)
+    - Ajoute le contrôle d'unicité de numero_compte en mise à jour (ignore l'id)
+    - type_personne et required_if (nom/raison_sociale) limités à la création
+    - Supprime la duplication store/update et les variables mortes
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 24cf00ee8e43e49295311be80f8c813686ab3261[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Wed Jun 17 17:56:07 2026 +0000
+
+    Ajout de seeders essentiels et de démonstration : Collectivité, Exercice fiscal, Établissements, Émissions, et Recouvrements, avec conventions documentées.
+
+[33mcommit 1afd5cdf7b40c1bffb4322629817e7464a25e05e[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Wed Jun 17 05:48:04 2026 +0000
+
+    composer local
+
+[33mcommit 8da2b6c29c3ff6156f8ab292afbc61e8fc607ea9[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Wed Jun 17 05:12:47 2026 +0000
+
+    Uniformisation vue
+
+[33mcommit 6fefc63b2a59899384643c23d56f4c4c521071c4[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Mon Jun 15 02:10:16 2026 +0000
+
+    Finalisation fonctionnalité majeures
+
+[33mcommit 975aace8fbb82b21060c1355e2e0676be2a21ec9[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 09:54:27 2026 +0000
+
+    Derniere modief
+
+[33mcommit 63200c541da4f02c595fa4a4ab08e4c4bf98f5f0[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 09:37:13 2026 +0000
+
+    CRUD régimes d'imposition et obligations + réorganisation du menu
+    
+    - Régimes d'imposition : CRUD complet (create/store/edit/update/destroy,
+      vues, code unique, bornes de CA, blocage si lié à des contribuables).
+    - Obligations fiscales : CRUD complet (sélection du contribuable par
+      matricule, nature + périodicité, unicité contribuable/nature, vues
+      create/edit/show).
+    - Menu : sections regroupées (Contrôle & Dossiers, Paramétrage & Pilotage,
+      Administration & Système), déroulant Configuration (Territorial,
+      Paramètres application, Types de personne, Statuts contribuable).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 769f7c5442b623984a1e645b3044884c33582e92[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 09:09:51 2026 +0000
+
+    Suppression logique tracée, verrouillage émission réglée et refonte du menu
+    
+    - Suppression logique avec motif obligatoire pour contribuable, établissement
+      et émission (migration motif_suppression/supprime_par, soft-delete via
+      supprime_le ; scope global sur emission_taxe). Bouton déplacé de l'index vers
+      la fiche (composant x-suppression + modal). Blocage si rattaché à des
+      impositions/recouvrements.
+    - Émission ayant fait l'objet d'un recouvrement (même partiel) : champs de
+      calcul figés (seules les dates restent modifiables), côté serveur et vue.
+    - Menu : sections Contribuable, Gestion Recouvrement, Paramétrage fiscal,
+      Sécurité, Mon compte réorganisées ; section Référentiel supprimée.
+    - Page profil : bouton de déconnexion.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 28593c91b76775eb0aac996c6c5dd876d2118b3c[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 08:18:50 2026 +0000
+
+    Recouvrement : quittance PDF, annulation tracée, pièces jointes & historique
+    
+    - Quittance PDF (barryvdh/laravel-dompdf) téléchargeable depuis la fiche,
+      regroupant les règlements d'un même numéro de quittance.
+    - Annulation d'un règlement avec motif obligatoire (colonnes annule_le /
+      motif_annulation / annule_par) : modal de saisie, bandeau sur la fiche,
+      et exclusion des règlements annulés du calcul du solde dû.
+    - Index : retrait des boutons Modifier et Supprimer (action via annulation).
+    - ReglementTaxe : traits HasDocuments et HasHistorique → panneau de pièces
+      jointes (types REG_*) et timeline d'historique sur la fiche show.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit c90bbb528f22638865e443e076a188218c8d4e8c[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 08:02:01 2026 +0000
+
+    Encaissement multi-émissions, liquidation et numérotations métier
+    
+    Travail fonctionnel de la session :
+    - Émission : code numéro_emission préfixé EMI ; numero_fiche généré par le
+      système (FE+année+séquence), retiré du formulaire et figé en édition.
+    - Établissement : champ ca_reference (dernier CA connu) qui pré-remplit le
+      CA des émissions (migration + modèle + formulaires).
+    - Recouvrement : refonte de la création en 2 étapes — saisie du code
+      contribuable/établissement puis fiche + tableau des émissions à régler
+      (sélection multiple, montant par ligne plafonné au solde, total live,
+      séparateurs de milliers) ; un règlement créé par émission, en transaction.
+      Date du jour et n° de quittance générés automatiquement. Mode de paiement
+      conditionnel : banque/chèque (chèque/virement) ou opérateur/référence
+      (Mobile Money, nouvelles colonnes). Recette de démarrage seedée.
+    
+    Met aussi sous gestion de version les modules restants de l'application
+    (contribuables, référentiels, paramétrage, pilotage, administration, etc.).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit e2d975cc71820ca642a3d44ab7471ecb12588de5[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 01:27:13 2026 +0000
+
+    Liquidation des émissions par barème + CRUD des barèmes de taxe
+    
+    - EmissionTaxe::soldeDu() : correction de la base de calcul (prorata
+      truthy "0.00" faussait le solde) → prorata si > 0, sinon montant annuel.
+    - LiquidationTaxeService : calcul du montant depuis le barème applicable
+      (nature + périodicité + catégorie + tranche de CA), taux en % du CA,
+      montants période et prorata, en bcmath.
+    - Formulaire émission : bouton « Calculer depuis le barème » (endpoint
+      JSON emissions.liquider) qui pré-remplit les montants (modifiables).
+    - BaremeSqlSeeder : chargement idempotent de fiscct_seed_baremes.sql
+      (bareme_taxe + cotisation foncière), branché dans DatabaseSeeder.
+    - Module Barèmes de taxe : CRUD complet (contrôleur, FiltreDataForm,
+      vues index/create/edit/show, routes parametrage.baremes-taxe, lien menu).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit d7347cc43b964ede15581f0eb4b1b8ed237b7773[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 00:49:48 2026 +0000
+
+    Règles métier établissement et exercice fiscal
+    
+    - Établissement : génération du numéro métier (ET + année + séquence,
+      10 car. UNIQUE) à la création, avec garde anti-collision.
+    - Formulaire établissement : select « Zone fiscale » dépendant de la
+      commune (endpoint JSON etablissements.zones-fiscales + JS), zones
+      chargées à la volée au choix de la commune.
+    - Exercice fiscal : un seul exercice ouvert par collectivité et année
+      unique par collectivité (store/update) ; édition et suppression
+      bloquées dès qu'une émission ou un recouvrement existe ; vue edit
+      verrouillée en conséquence (champ état déjà en lecture seule).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 41b0bf66f5f77c1455cf8ef30ca73e6bac7f46bd[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 00:16:23 2026 +0000
+
+    Ajoute un seed des zones fiscales par commune
+    
+    - ZoneFiscaleSeeder génère 2 zones par commune (aligné sur
+      montant_zone1 / montant_zone2 du barème foncier), code unique
+      = code commune + numéro de zone, idempotent (insertOrIgnore).
+    - Branché dans DatabaseSeeder après ReferentielSqlSeeder.
+    - Garantit une zone valide pour etablissement.zone_fiscale_id (NOT NULL).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 3ad872f03324ccb4a608607fb5f636947177ac10[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Sun Jun 14 00:04:59 2026 +0000
+
+    Charge le référentiel SQL via un seeder idempotent
+    
+    - Ajoute ReferentielSqlSeeder qui exécute fiscct_seed_referentiel.sql
+      (territoire CI + référentiels fiscaux), avec garde d'idempotence
+      (skip si la table pays est déjà peuplée).
+    - Branche le seeder en tête de DatabaseSeeder, avant ContribuableSeeder
+      qui dépend de forme_juridique / regime_imposition / type_collectivite / pays.
+    - Rend le SQL rejouable : chaque bloc enveloppé dans BEGIN; ... COMMIT;
+      et ON CONFLICT DO NOTHING sur chaque INSERT.
+    - Ajoute le Sénégal au référentiel pays (corrige une nationalité orpheline
+      référencée par ContribuableSeeder).
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+[33mcommit 45e165e874b2a8c233d23378858bdbfef4f70fdb[m
+Author: mbodekama <boua.mboàuvci.edu.ci>
+Date:   Tue Jun 9 00:09:38 2026 +0000
+
+    Premier commit

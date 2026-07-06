@@ -17,6 +17,17 @@ WORKDIR /var/www
 
 COPY . .
 
+# Recrée le squelette storage (exclu du contexte via .dockerignore ; monté en volume au runtime)
+RUN mkdir -p \
+        storage/app/public \
+        storage/app/private \
+        storage/framework/cache/data \
+        storage/framework/sessions \
+        storage/framework/testing \
+        storage/framework/views \
+        storage/logs \
+        bootstrap/cache
+
 RUN composer install --no-interaction --optimize-autoloader \
     && chown -R www-data:www-data /var/www \
     && chmod -R 755 /var/www/storage /var/www/bootstrap/cache
