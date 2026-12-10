@@ -44,3 +44,22 @@
 }
 
 /*# sourceMappingURL=user.css.map */
+
+/* Marque « Régie Fiscale Locale » dans la barre du haut et la barre latérale :
+   nom complet plus compact, logo seul sur petit écran. */
+.navbar-brand .rfl-marque {
+    display: inline-block;
+    max-width: 8.5rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-align: left;
+    white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+    .navbar-top .navbar-brand .rfl-marque {
+        display: none;
+    }
+}

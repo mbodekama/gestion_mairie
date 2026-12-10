@@ -17,6 +17,8 @@ use App\Http\Controllers\Parametrage\BaremeTaxeController;
 use App\Http\Controllers\Parametrage\RegimeImpositionController;
 use App\Http\Controllers\Parametrage\StatutContribuableController;
 use App\Http\Controllers\Parametrage\TypePersonneController;
+use App\Http\Controllers\DemandeDemoController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecouvrementController;
 use App\Http\Controllers\Administration\AgentController;
@@ -35,9 +37,11 @@ use App\Http\Controllers\Referentiel\ParametrageController as ReferentielParamet
 use App\Http\Controllers\Referentiel\TerritorialController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Page commerciale publique (seule exception au backoffice interne, cf. CLAUDE.md).
+Route::get('/', LandingController::class)->name('landing');
+Route::post('/demande-demo', [DemandeDemoController::class, 'store'])
+    ->middleware('throttle:5,60')
+    ->name('demande-demo.store');
 
 Route::get('/dashboard', function (\App\Services\TableauBordService $tableauBord) {
     // Mono-mairie aujourd'hui : on cible la collectivité active. Lorsqu'un lien

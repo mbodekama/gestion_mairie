@@ -4,7 +4,7 @@ Guide du projet pour Claude Code. Lis ce fichier avant toute tâche.
 
 ## Présentation
 
-Refonte d'un **backoffice web interne de gestion de la fiscalité des collectivités territoriales** (Côte d'Ivoire). Outil **destiné à la mairie et à ses agents** : recensement des contribuables et établissements, paramétrage et émission des taxes locales, recouvrement, dossiers, contrôle fiscal. **Pas de front office public.** Langue du domaine et du code métier : **français**.
+Refonte d'un **backoffice web interne de gestion de la fiscalité des collectivités territoriales** (Côte d'Ivoire). Outil **destiné à la mairie et à ses agents** : recensement des contribuables et établissements, paramétrage et émission des taxes locales, recouvrement, dossiers, contrôle fiscal. **Pas de front office public**, à une exception près : la **page commerciale** sur `/` et son formulaire « Demander une démo » (voir `docs/plan-landing-commerciale.md`). Langue du domaine et du code métier : **français**.
 
 ## Pile technique
 
@@ -102,4 +102,4 @@ composer.json
 - Ne pas modifier une migration déjà livrée.
 - Ne pas contourner la vérification des permissions.
 - Ne pas réintroduire la nomenclature abrégée de l'ancienne base (`contb`, `regl_tf`…).
-- Ne pas construire de front office public : l'outil est un backoffice interne.
+- Ne pas construire de front office public : l'outil est un backoffice interne. Seules exceptions : la page commerciale sur `/` et le formulaire de demande de démo ; tout écran métier reste authentifié.

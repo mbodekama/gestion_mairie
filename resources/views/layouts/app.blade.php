@@ -9,12 +9,7 @@
 
     <title>{{ $title ?? config('app.name', 'Laravel') }}</title>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/img/favicons/apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicons/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/favicons/favicon-16x16.png') }}">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicons/favicon.ico') }}">
-    <link rel="manifest" href="{{ asset('assets/img/favicons/manifest.json') }}">
-    <meta name="msapplication-TileImage" content="{{ asset('assets/img/favicons/mstile-150x150.png') }}">
+    @include('partials.favicons')
     <meta name="theme-color" content="#ffffff">
     <script src="{{ asset('assets/js/config.js') }}"></script>
     <script src="{{ asset('vendors/simplebar/simplebar.min.js') }}"></script>
@@ -74,7 +69,8 @@
                     </div>
                     <a class="navbar-brand" href="{{ route('dashboard') }}">
                         <div class="d-flex align-items-center py-3">
-                            <span class="font-sans-serif text-primary">{{ config('app.name', 'Laravel') }}</span>
+                            <img class="me-2" src="{{ asset('assets/img/logo-rfl.svg') }}" alt="" width="32" height="32" />
+                            <span class="font-sans-serif text-primary rfl-marque">{{ config('app.name', 'Laravel') }}</span>
                         </div>
                     </a>
                 </div>
@@ -575,15 +571,15 @@
                     </button>
                     <a class="navbar-brand me-1 me-sm-3" href="{{ route('dashboard') }}">
                         <div class="d-flex align-items-center">
-                            <img class="me-2" src="{{ asset('assets/img/icons/spot-illustrations/falcon.png') }}" alt="" width="40" />
-                            <span class="font-sans-serif text-primary">{{ config('app.name', 'Laravel') }}</span>
+                            <img class="me-2" src="{{ asset('assets/img/logo-rfl.svg') }}" alt="" width="32" height="32" />
+                            <span class="font-sans-serif text-primary rfl-marque">{{ config('app.name', 'Laravel') }}</span>
                         </div>
                     </a>
                     <ul class="navbar-nav align-items-center d-none d-lg-block">
                         <li class="nav-item">
                             <div class="search-box" data-list='{"valueNames":["title"]}'>
                                 <form class="position-relative" data-bs-toggle="search" data-bs-display="static">
-                                    <input class="form-control search-input fuzzy-search" type="search" placeholder="{{ __('Search...') }}" aria-label="Search" />
+                                    <input class="form-control search-input fuzzy-search" type="search" placeholder="Rechercher…" aria-label="Rechercher" />
                                     <span class="fas fa-search search-box-icon"></span>
                                 </form>
                                 <div class="btn-close-falcon-container position-absolute end-0 top-50 translate-middle shadow-none" data-bs-dismiss="search">
@@ -609,14 +605,6 @@
                                     </div>
                                 </div>
                             </div>
-                        </li>
-
-                        {{-- Cart --}}
-                        <li class="nav-item d-none d-sm-block">
-                            <a class="nav-link px-0 notification-indicator notification-indicator-warning notification-indicator-fill fa-icon-wait" href="#!">
-                                <span class="fas fa-shopping-cart" data-fa-transform="shrink-7" style="font-size: 33px;"></span>
-                                <span class="notification-indicator-number">1</span>
-                            </a>
                         </li>
 
                         {{-- Notifications --}}

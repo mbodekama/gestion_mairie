@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts images — Landing Régie Fiscale Locale</title>
+<style>
+  :root {
+    --bleu: #1457d6; --encre: #171a21; --texte: #5b6270; --orange: #f06a2a;
+    --vert: #2bb673; --fond: #eef1f6; --carte: #fff; --bord: #e4e8ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texte); background: var(--fond);
+  }
+  header {
+    position: sticky; top: 0; z-index: 5; background: rgba(238,241,246,.92);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--bord);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+  h1 { margin: 0; font-size: 20px; color: var(--encre); }
+  .progress { font-weight: 600; color: var(--encre); }
+  .progress b { color: var(--bleu); }
+  .filtres { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filtres button {
+    border: 1px solid var(--bord); background: #fff; border-radius: 999px; padding: 6px 14px;
+    font: inherit; font-size: 13px; cursor: pointer; color: var(--encre);
+  }
+  .filtres button.on { background: var(--encre); color: #fff; border-color: var(--encre); }
+
+  .intro { margin: 24px 0 8px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--bord); }
+  .intro ol { margin: 6px 0 0; padding-left: 20px; }
+  .intro code { background: var(--fond); padding: 1px 6px; border-radius: 6px; color: var(--encre); }
+
+  h2 { margin: 32px 0 12px; font-size: 16px; color: var(--encre); display: flex; align-items: center; gap: 10px; }
+  .prio { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #fff; }
+  .p1 { background: var(--orange); } .p2 { background: var(--bleu); } .p3 { background: #8a91a0; }
+
+  .carte {
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 14px; transition: opacity .2s;
+  }
+  .carte.fait { opacity: .55; }
+  .ligne1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+  .titre { font-weight: 600; color: var(--encre); }
+  .meta { font-size: 13px; }
+  .fait-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+  .fait-label input { width: 17px; height: 17px; accent-color: var(--vert); }
+
+  .champ { margin-top: 12px; }
+  .champ label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; }
+  .boite { display: flex; gap: 8px; align-items: stretch; }
+  .nom {
+    flex: 1; font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bleu);
+    background: #f4f7ff; border: 1px solid #d6e2fb; border-radius: 10px; padding: 9px 12px;
+  }
+  .prompt {
+    flex: 1; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--encre);
+    background: #fafbfd; border: 1px solid var(--bord); border-radius: 10px; padding: 10px 12px;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .copier {
+    flex-shrink: 0; min-width: 96px; border: 0; border-radius: 10px; padding: 0 14px; cursor: pointer;
+    font: 600 13px system-ui, sans-serif; background: var(--encre); color: #fff; transition: background .15s;
+  }
+  .copier:hover { background: var(--bleu); }
+  .copier.ok { background: var(--vert); }
+  .boite.vertical .copier { align-self: flex-start; padding: 10px 14px; }
+
+  footer { margin: 40px 0; font-size: 13px; text-align: center; }
+  @media (max-width: 640px) { .boite.vertical { flex-direction: column; } .copier { min-height: 40px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <h1>Images à générer — Régie Fiscale Locale</h1>
+    <span class="progress" id="progress"></span>
+    <div class="filtres" id="filtres">
+      <button data-f="tous" class="on">Toutes</button>
+      <button data-f="1">Priorité 1</button>
+      <button data-f="2">Priorité 2</button>
+      <button data-f="3">Priorité 3</button>
+      <button data-f="afaire">Restantes</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <strong>Mode d'emploi</strong>
+    <ol>
+      <li>Cliquez sur <em>Copier le prompt</em> et collez-le dans votre IA d'images (le style commun est déjà inclus).</li>
+      <li>Réglez le format indiqué (taille, fond transparent si possible).</li>
+      <li>Enregistrez l'image avec le <em>nom de fichier</em> exact (bouton <em>Copier le nom</em>) dans <code>public/assets/landing/img/</code>.</li>
+      <li>Cochez <em>Fait</em> : la progression est mémorisée dans ce navigateur.</li>
+    </ol>
+    <p style="margin:10px 0 0">Gardez la même IA et les mêmes réglages pour toute une série, pour une cohérence visuelle.</p>
+  </div>
+
+  <div id="liste"></div>
+
+  <footer>Source : docs/design/images-a-generer.md</footer>
+</main>
+
+<script>
+const STYLE_3D =
+  "3D icon illustration, soft clay / glossy plastic style, rounded friendly shapes, isometric three-quarter view, " +
+  "soft studio lighting, subtle soft shadow under the object, color palette: royal blue #1457D6, warm orange #F06A2A, " +
+  "white, light grey, touches of green #2BB673, clean minimal, high detail, centered, isolated on a transparent background, " +
+  "no text, no letters, no numbers, no logo.";
+
+const STYLE_PASTILLE =
+  "Flat-3D illustration inside a perfect circle, soft pastel colors, gentle gradient sky, clean minimal details, " +
+  "color accents royal blue #1457D6 and warm orange #F06A2A, transparent background outside the circle, " +
+  "no people faces, no text, no letters, no flag, no logo.";
+
+const GROUPES = [
+  { prio: 1, titre: "Icônes des 3 atouts — section « Toute la chaîne fiscale »", items: [
+    { nom: "atout-recensement.png", format: "512 × 512 px · PNG transparent", style: STYLE_3D,
+      sujet: "A clipboard with a checklist next to a small storefront shop building and a person silhouette badge, representing a census of taxpayers and businesses." },
+    { nom: "atout-emission.png", format: "512 × 512 px · PNG transparent", style: STYLE_3D,
+      sujet: "An official document sheet with a calculator and a small stack of coins, representing tax calculation and issuing." },
+    { nom: "atout-recouvrement.png", format: "512 × 512 px · PNG transparent", style: STYLE_3D,
+      sujet: "A payment receipt with a big green check mark and a small cash register, representing tax collection." },
+  ]},
+  { prio: 1, titre: "Pastilles rondes de la carte de Côte d'Ivoire — section « Territoire »", items: [
+    { nom: "pastille-mairie.png", format: "400 × 400 px · PNG transparent", style: STYLE_PASTILLE,
+      sujet: "A modern West African town hall building with an empty flag pole, palm trees around it." },
+    { nom: "pastille-marche.png", format: "400 × 400 px · PNG transparent", style: STYLE_PASTILLE,
+      sujet: "A colorful open-air West African market with stalls and umbrellas." },
+    { nom: "pastille-lagune.png", format: "400 × 400 px · PNG transparent", style: STYLE_PASTILLE,
+      sujet: "A lagoon waterfront city skyline at golden hour with modern towers." },
+    { nom: "pastille-boutiques.png", format: "400 × 400 px · PNG transparent", style: STYLE_PASTILLE,
+      sujet: "A street of small colorful shops and kiosks in a West African town." },
+    { nom: "pastille-village.png", format: "400 × 400 px · PNG transparent", style: STYLE_PASTILLE,
+      sujet: "A green countryside village with small houses and cocoa trees." },
+  ]},
+  { prio: 2, titre: "Illustration « développement augmenté par l'IA » — section Le développeur", items: [
+    { nom: "dev-agents-ia.png", format: "1200 × 900 px · PNG transparent", style: STYLE_3D,
+      sujet: "A young African software developer working calmly at a laptop, surrounded by three small friendly floating robot assistants holding code brackets, a checklist and a shield, glowing connection lines between them." },
+  ]},
+  { prio: 2, titre: "Icônes sécurité et web — bandeau ou FAQ", items: [
+    { nom: "icone-securite.png", format: "512 × 512 px · PNG transparent", style: STYLE_3D,
+      sujet: "A blue shield with a padlock and a small key." },
+    { nom: "icone-web.png", format: "512 × 512 px · PNG transparent", style: STYLE_3D,
+      sujet: "A laptop and a smartphone side by side with a small cloud above them." },
+  ]},
+  { prio: 3, titre: "Icônes des 9 modules (optionnel — sinon icônes au trait en code)", items: [
+    { nom: "module-contribuables.png", sujet: "Two person badges in front of a small shop." },
+    { nom: "module-parametrage.png", sujet: "Control sliders and a gear." },
+    { nom: "module-emission.png", sujet: "An invoice sheet with a coin." },
+    { nom: "module-dossiers.png", sujet: "An open folder with documents." },
+    { nom: "module-convocations.png", sujet: "An envelope with a letter coming out." },
+    { nom: "module-controle.png", sujet: "A balance scale with a magnifying glass." },
+    { nom: "module-territoire.png", sujet: "A folded map with a location pin." },
+    { nom: "module-administration.png", sujet: "A user badge with a shield." },
+    { nom: "module-pilotage.png", sujet: "A rising bar chart with a target." },
+  ].map(i => ({ ...i, format: "512 × 512 px · PNG transparent", style: STYLE_3D })) },
+];
+
+const CLE = "rfl-prompts-faits";
+const faits = new Set(JSON.parse(localStorage.getItem(CLE) || "[]"));
+const sauver = () => localStorage.setItem(CLE, JSON.stringify([...faits]));
+
+const echapper = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function rendre() {
+  const liste = document.getElementById("liste");
+  liste.innerHTML = GROUPES.map(g => `
+    <section data-prio="${g.prio}">
+      <h2><span class="prio p${g.prio}">Priorité ${g.prio}</span>${echapper(g.titre)}</h2>
+      ${g.items.map(i => {
+        const prompt = `${i.style}\n\nSubject: ${i.sujet}`;
+        return `
+        <article class="carte ${faits.has(i.nom) ? "fait" : ""}" data-nom="${i.nom}" data-prio="${g.prio}">
+          <div class="ligne1">
+            <span class="titre">${echapper(i.nom)}</span>
+            <span class="meta">${echapper(i.format)}</span>
+            <label class="fait-label"><input type="checkbox" ${faits.has(i.nom) ? "checked" : ""}> Fait</label>
+          </div>
+          <div class="champ">
+            <label>Nom du fichier</label>
+            <div class="boite">
+              <div class="nom">${echapper(i.nom)}</div>
+              <button class="copier" data-copie="${echapper(i.nom)}">Copier le nom</button>
+            </div>
+          </div>
+          <div class="champ">
+            <label>Prompt</label>
+            <div class="boite vertical">
+              <div class="prompt">${echapper(prompt)}</div>
+              <button class="copier" data-copie="${echapper(prompt)}">Copier le prompt</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("")}
+    </section>`).join("");
+  majProgression();
+  appliquerFiltre();
+}
+
+function majProgression() {
+  const total = GROUPES.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById("progress").innerHTML = `<b>${faits.size}</b> / ${total} images faites`;
+}
+
+async function copier(texte, bouton) {
+  try {
+    await navigator.clipboard.writeText(texte);
+  } catch {
+    // Repli pour les pages ouvertes en file:// sur certains navigateurs.
+    const zone = document.createElement("textarea");
+    zone.value = texte; document.body.appendChild(zone); zone.select();
+    document.execCommand("copy"); zone.remove();
+  }
+  const libelle = bouton.textContent;
+  bouton.textContent = "Copié ✓"; bouton.classList.add("ok");
+  setTimeout(() => { bouton.textContent = libelle; bouton.classList.remove("ok"); }, 1400);
+}
+
+let filtre = "tous";
+function appliquerFiltre() {
+  document.querySelectorAll(".carte").forEach(c => {
+    const visible = filtre === "tous" ? true
+      : filtre === "afaire" ? !faits.has(c.dataset.nom)
+      : c.dataset.prio === filtre;
+    c.style.display = visible ? "" : "none";
+  });
+  document.querySelectorAll("#liste section").forEach(s => {
+    s.style.display = [...s.querySelectorAll(".carte")].some(c => c.style.display !== "none") ? "" : "none";
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".copier");
+  if (b) copier(b.dataset.copie, b);
+  const f = e.target.closest("#filtres button");
+  if (f) {
+    filtre = f.dataset.f;
+    document.querySelectorAll("#filtres button").forEach(x => x.classList.toggle("on", x === f));
+    appliquerFiltre();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (!e.target.matches(".fait-label input")) return;
+  const carte = e.target.closest(".carte");
+  e.target.checked ? faits.add(carte.dataset.nom) : faits.delete(carte.dataset.nom);
+  carte.classList.toggle("fait", e.target.checked);
+  sauver(); majProgression(); appliquerFiltre();
+});
+
+rendre();
+</script>
+</body>
+</html>

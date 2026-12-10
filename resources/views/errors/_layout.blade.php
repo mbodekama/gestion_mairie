@@ -9,11 +9,7 @@
 
     <title>@yield('code') · @yield('titre') — {{ config('app.name', 'Laravel') }}</title>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/img/favicons/apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicons/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/img/favicons/favicon-16x16.png') }}">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicons/favicon.ico') }}">
-    <link rel="manifest" href="{{ asset('assets/img/favicons/manifest.json') }}">
+    @include('partials.favicons')
     <meta name="theme-color" content="#ffffff">
     <script src="{{ asset('assets/js/config.js') }}"></script>
     <script src="{{ asset('vendors/simplebar/simplebar.min.js') }}"></script>
@@ -48,7 +44,7 @@
             <div class="row flex-center min-vh-100 py-6 text-center">
                 <div class="col-sm-10 col-md-8 col-lg-6 col-xxl-5">
                     <a class="d-flex flex-center mb-4" href="{{ url('/') }}">
-                        <img class="me-2" src="{{ asset('assets/img/icons/spot-illustrations/falcon.png') }}" alt="" width="58" />
+                        <img class="me-2" src="{{ asset('assets/img/logo-rfl.svg') }}" alt="" width="46" height="46" />
                         <span class="font-sans-serif text-primary fw-bolder fs-4 d-inline-block">{{ config('app.name', 'Laravel') }}</span>
                     </a>
                     <div class="card">
