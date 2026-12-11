@@ -14,6 +14,8 @@ use Throwable;
  */
 class DemandeDemoService
 {
+    public function __construct(private AuditService $audit) {}
+
     /**
      * Enregistre la demande, lui attribue son numéro et prévient le contact commercial.
      *
@@ -45,6 +47,37 @@ class DemandeDemoService
         $this->notifier($demande);
 
         return $demande;
+    }
+
+    /**
+     * Met à jour le suivi commercial d'une demande (statut, note interne) et le trace dans l'audit.
+     *
+     * @param  array{statut: string, note_interne?: ?string}  $donnees
+     */
+    public function traiter(DemandeDemo $demande, array $donnees): DemandeDemo
+    {
+        return DB::transaction(function () use ($demande, $donnees): DemandeDemo {
+            $avant = $demande->only(['statut', 'note_interne']);
+
+            $demande->fill([
+                'statut'       => $donnees['statut'],
+                'note_interne' => $donnees['note_interne'] ?? null,
+                'updated_by'   => auth()->id(),
+            ]);
+
+            if ($demande->isDirty(['statut', 'note_interne'])) {
+                $demande->save();
+                $this->audit->enregistrer(
+                    'demande_demo',
+                    $demande->id,
+                    'UPDATE',
+                    $avant,
+                    $demande->only(['statut', 'note_interne']) + ['_evenement' => "Suivi de la demande de démo {$demande->numero}"],
+                );
+            }
+
+            return $demande;
+        });
     }
 
     /**

@@ -69,6 +69,8 @@ class RolePermissionSeeder extends Seeder
             'EDITION_GENERER', 'EDITION_EXPORTER',
             // Audit
             'AUDIT_CONSULTER',
+            // Demandes de démo déposées sur la page commerciale (prospects)
+            'DEMANDE_DEMO_CONSULTER', 'DEMANDE_DEMO_TRAITER',
         ];
 
         foreach ($permissions as $code) {
@@ -82,9 +84,13 @@ class RolePermissionSeeder extends Seeder
         // ADMIN : toutes les permissions
         Role::findOrCreate('ADMIN')->syncPermissions($permissions);
 
-        // CONSULT : lecture seule (toutes les *_CONSULTER)
+        // CONSULT : lecture seule (toutes les *_CONSULTER), sauf les demandes de démo
+        // qui contiennent les coordonnées personnelles de prospects (réservées à ADMIN).
         Role::findOrCreate('CONSULT')->syncPermissions(
-            array_values(array_filter($permissions, fn ($p) => str_ends_with($p, '_CONSULTER')))
+            array_values(array_filter(
+                $permissions,
+                fn ($p) => str_ends_with($p, '_CONSULTER') && $p !== 'DEMANDE_DEMO_CONSULTER'
+            ))
         );
 
         // ADMIN_FISC : tout le métier fiscal, sans sécurité système ni gestion des agents

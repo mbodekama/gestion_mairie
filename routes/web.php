@@ -25,6 +25,7 @@ use App\Http\Controllers\Administration\AgentController;
 use App\Http\Controllers\Administration\CompteUtilisateurController;
 use App\Http\Controllers\Administration\ServiceController;
 use App\Http\Controllers\Administration\AuditController;
+use App\Http\Controllers\Administration\DemandeDemoController as AdminDemandeDemoController;
 use App\Http\Controllers\Administration\JournalController;
 use App\Http\Controllers\Administration\ParametreController;
 use App\Http\Controllers\Administration\RoleController;
@@ -243,6 +244,13 @@ Route::middleware(['auth', 'session.lock'])->group(function () {
         Route::resource('journal', JournalController::class)->only(['index']);
         Route::post('journal/filtre', [JournalController::class, 'index'])->name('journal.filtre');
         Route::post('journal/export', [JournalController::class, 'export'])->name('journal.export');
+
+        // Demandes de démo reçues via la page commerciale (permissions dans le contrôleur)
+        Route::resource('demandes-demo', AdminDemandeDemoController::class)
+            ->only(['index', 'show', 'update'])
+            ->parameters(['demandes-demo' => 'demandeDemo']);
+        Route::post('demandes-demo/filtre', [AdminDemandeDemoController::class, 'index'])->name('demandes-demo.filtre');
+        Route::post('demandes-demo/export', [AdminDemandeDemoController::class, 'export'])->name('demandes-demo.export');
 
         Route::resource('audit', AuditController::class)->only(['index']);
         Route::post('audit/filtre', [AuditController::class, 'index'])->name('audit.filtre');

@@ -396,12 +396,30 @@
                             @endcanany
 
                             {{-- ===== Sécurité ===== --}}
-                            @canany(['AGENT_CONSULTER', 'SERVICE_CONSULTER', 'AUDIT_CONSULTER', 'TERRITOIRE_CONSULTER', 'PARAMETRE_CONSULTER', 'PARAMFISC_CONSULTER', 'SECURITE_GERER_ROLE'])
+                            @canany(['AGENT_CONSULTER', 'SERVICE_CONSULTER', 'AUDIT_CONSULTER', 'TERRITOIRE_CONSULTER', 'PARAMETRE_CONSULTER', 'PARAMFISC_CONSULTER', 'SECURITE_GERER_ROLE', 'DEMANDE_DEMO_CONSULTER'])
                             <li class="nav-item">
                                 <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
                                     <div class="col-auto navbar-vertical-label">Administration &amp; Système</div>
                                     <div class="col ps-0"><hr class="mb-0 navbar-vertical-divider" /></div>
                                 </div>
+
+                                {{-- Demandes de démo (page commerciale) : badge = demandes non encore prises en charge --}}
+                                @can('DEMANDE_DEMO_CONSULTER')
+                                @php
+                                    $demandesDemoNouvelles = \App\Models\DemandeDemo::nombreNouvelles();
+                                @endphp
+                                <a class="nav-link {{ request()->routeIs('administration.demandes-demo.*') ? 'active' : '' }}"
+                                   href="{{ route('administration.demandes-demo.index') }}">
+                                    <div class="d-flex align-items-center">
+                                        <span class="nav-link-icon"><span class="fas fa-handshake"></span></span>
+                                        <span class="nav-link-text ps-1">Demandes de démo</span>
+                                        @if ($demandesDemoNouvelles > 0)
+                                            <span class="badge rounded-pill ms-2 badge-subtle-primary"
+                                                  title="{{ $demandesDemoNouvelles }} nouvelle(s) demande(s)">{{ $demandesDemoNouvelles }}</span>
+                                        @endif
+                                    </div>
+                                </a>
+                                @endcan
 
                                 @canany(['AGENT_CONSULTER', 'SERVICE_CONSULTER', 'AUDIT_CONSULTER'])
                                 @php

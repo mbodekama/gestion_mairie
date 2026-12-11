@@ -69,8 +69,9 @@ en **page commerciale** qui :
   - validation par `DemandeDemoRequest` ; CSRF, `throttle`, champ « pot de miel » ;
   - logique dans un service (`DemandeDemoService`) ;
   - notification e-mail via la file existante (worker Redis, maildev en dev) ;
-  - plus tard : liste des demandes dans le backoffice, protégée par une permission.
-- **Visuels** : captures réelles sur données de démo ; carte CI en SVG pointillé ;
+  - ✅ backoffice : écran « Demandes de démo » (Administration & Système), liste filtrable + export Excel,
+    fiche avec statut et note interne, permissions `DEMANDE_DEMO_CONSULTER` / `DEMANDE_DEMO_TRAITER`.
+- **Visuels** : captures réelles sur données de démo ; carte CI pointillée (image WebP générée depuis le contour officiel) ;
   vidéo de démo courte (MP4/WebM, chargement différé, image d'aperçu).
 - **SEO / partage** : balises meta, image Open Graph, Lighthouse > 90.
 - **Tests** (`php artisan test`) : affichage de la page, validation du formulaire,
