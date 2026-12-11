@@ -982,20 +982,43 @@ body.lp {
     color: var(--lp-primaire);
 }
 
-.lp-pastille-info--haut {
-    top: 0.5rem;
-    right: 12%;
-    animation-delay: -2s;
+/* Modules phares : une pastille à chaque coin de la maquette. */
+.lp-hero__modules {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.lp-pastille-info--bas {
+.lp-pastille-info--haut-gauche {
+    top: 0.6rem;
+    left: 6%;
+    animation-delay: -1s;
+}
+
+.lp-pastille-info--haut-droite {
+    top: 0.6rem;
+    right: 2%;
+    animation-delay: -3s;
+}
+
+.lp-pastille-info--bas-gauche {
+    bottom: 1.4rem;
     left: 0;
-    bottom: 1.25rem;
     animation-delay: -4s;
 }
 
-.lp-pastille-info--bas .lp-icone {
+.lp-pastille-info--bas-droite {
+    bottom: 1.4rem;
+    right: 6%;
+    animation-delay: -6s;
+}
+
+.lp-pastille-info--orange .lp-icone {
     color: var(--lp-accent);
+}
+
+.lp-pastille-info--vert .lp-icone {
+    color: #1f9a5d;
 }
 
 .lp-hero__courbe {
@@ -1028,8 +1051,19 @@ body.lp {
 }
 
 @media (max-width: 520px) {
-    .lp-pastille-info--haut {
-        display: none;
+    .lp-pastille-info {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.74rem;
+    }
+
+    .lp-pastille-info--haut-gauche,
+    .lp-pastille-info--bas-gauche {
+        left: 0;
+    }
+
+    .lp-pastille-info--haut-droite,
+    .lp-pastille-info--bas-droite {
+        right: 0;
     }
 
     .lp-hero__eclat {

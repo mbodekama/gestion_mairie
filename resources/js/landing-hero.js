@@ -92,7 +92,6 @@ export function animerHero() {
                 )
                 .to(tous('souligne'), { strokeDashoffset: 0, duration: 0.75, stagger: 0.2, ease: 'power2.inOut' }, 0.95)
                 .to(tous('eclat'), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, 1.2)
-                .from(un('description'), { autoAlpha: 0, y: 14 * k, duration: 0.65, clearProps: PROPS_ENTREE }, 1.0)
                 .from(tous('cta'), { autoAlpha: 0, y: 10 * k, scale: 0.98, duration: 0.55, stagger: 0.1, clearProps: PROPS_ENTREE }, 1.2)
                 .from(tous('preuve'), { autoAlpha: 0, x: -8 * k, duration: 0.45, stagger: 0.12, clearProps: PROPS_ENTREE }, 1.45)
                 .from(
@@ -125,7 +124,7 @@ export function animerHero() {
                     0.05,
                 )
                 .from(ombre, { autoAlpha: 0, scaleX: 0.7, duration: 1.05 }, 0.05)
-                .from(pastilles, { autoAlpha: 0, y: 12 * k, scale: 0.94, duration: 0.55, stagger: 0.25 }, 0.85)
+                .from(pastilles, { autoAlpha: 0, y: 12 * k, scale: 0.94, duration: 0.55, stagger: 0.14 }, 0.8)
                 .to(tous('courbe'), { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0.6);
 
             if (large) {

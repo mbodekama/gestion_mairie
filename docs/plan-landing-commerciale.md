@@ -94,6 +94,6 @@ en **page commerciale** qui :
 ## Contenus à fournir
 
 - [x] Nom du produit : Régie Fiscale Locale
-- [ ] Lien du profil TikTok du développeur (photo, nom affiché, bio)
-- [ ] Adresse e-mail (et éventuellement WhatsApp) destinataire des demandes de démo
+- [x] Profil TikTok du développeur : @mbo.tech (photo, nom affiché, bio intégrés)
+- [x] Adresse e-mail destinataire des demandes de démo : renseignée en production (`LANDING_CONTACT_EMAIL`) ; WhatsApp non fourni
 - [x] Témoignages : aucun

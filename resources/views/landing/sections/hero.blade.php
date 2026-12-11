@@ -2,6 +2,12 @@
 @php
     $captureEcran = $landing->image('hero-dashboard-1440.webp');
     $captureEcranPetite = $landing->image('hero-dashboard-720.webp');
+    $modulesPhares = [
+        ['libelle' => 'Recensement', 'icone' => 'users', 'position' => 'haut-gauche', 'teinte' => 'bleu'],
+        ['libelle' => 'Émission des taxes', 'icone' => 'calculatrice', 'position' => 'haut-droite', 'teinte' => 'orange'],
+        ['libelle' => 'Recouvrement', 'icone' => 'recu', 'position' => 'bas-gauche', 'teinte' => 'vert'],
+        ['libelle' => 'Contrôle fiscal', 'icone' => 'liste', 'position' => 'bas-droite', 'teinte' => 'bleu'],
+    ];
 @endphp
 <section class="lp-hero" aria-labelledby="hero-titre">
     <div class="lp-container lp-hero__inner">
@@ -23,12 +29,6 @@
                     <span class="lp-souligne lp-souligne--trace">maîtrisée<svg class="lp-souligne__trait" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path data-hero="souligne" pathLength="1" d="M2 9C40 4 90 2 198 6"/><path data-hero="souligne" pathLength="1" d="M8 12c50-4 110-5 170-3"/></svg></span>.</span></span>
             </h1>
 
-            <p class="lp-lead" data-hero="description">
-                Recensement, émission des taxes, recouvrement et contrôle fiscal&nbsp;:
-                {{ $produit }} réunit toute la chaîne fiscale de votre collectivité
-                dans un seul outil web, sécurisé et traçable.
-            </p>
-
             <div class="lp-hero__actions">
                 <a href="#demander-demo" class="lp-btn lp-btn--plein lp-btn--lg" data-hero="cta" data-hero-magnetique>Demander une démo</a>
                 <a href="#demo" class="lp-btn lp-btn--texte lp-btn--lg lp-btn--fleche" data-hero="cta">
@@ -45,12 +45,13 @@
         </div>
 
         {{-- Visuel : écran du tableau de bord. Capture réelle si déposée, sinon maquette en CSS. --}}
-        <div class="lp-hero__visuel" aria-hidden="true" data-hero-visuel>
-            <div class="lp-hero__halo" data-hero="halo"></div>
-            <div class="lp-hero__ombre" data-hero="ombre"></div>
+        {{-- Seules les pastilles des modules sont lues par les lecteurs d'écran : le reste est décoratif. --}}
+        <div class="lp-hero__visuel" data-hero-visuel>
+            <div class="lp-hero__halo" data-hero="halo" aria-hidden="true"></div>
+            <div class="lp-hero__ombre" data-hero="ombre" aria-hidden="true"></div>
 
             {{-- Scène (entrée + flottement) > écran (inclinaison de base + profondeur au pointeur). --}}
-            <div class="lp-ecran-scene" data-hero="maquette">
+            <div class="lp-ecran-scene" data-hero="maquette" aria-hidden="true">
             <div class="lp-ecran" data-hero-ecran>
                 <div class="lp-ecran__barre"><span></span><span></span><span></span><em>Tableau de bord</em></div>
                 @if ($captureEcran)
@@ -74,14 +75,15 @@
             </div>
             </div>
 
-            <div class="lp-pastille-info lp-pastille-info--haut" data-hero="pastille">
-                @include('landing.partials.icone', ['nom' => 'calculatrice', 'classe' => 'lp-icone lp-icone--s'])
-                Barème appliqué automatiquement
-            </div>
-            <div class="lp-pastille-info lp-pastille-info--bas" data-hero="pastille">
-                @include('landing.partials.icone', ['nom' => 'pdf', 'classe' => 'lp-icone lp-icone--s'])
-                Quittance éditée en PDF
-            </div>
+            {{-- Modules phares, disposés aux quatre coins de la maquette. --}}
+            <ul class="lp-hero__modules" aria-label="Modules phares">
+                @foreach ($modulesPhares as $m)
+                    <li class="lp-pastille-info lp-pastille-info--{{ $m['position'] }} lp-pastille-info--{{ $m['teinte'] }}" data-hero="pastille">
+                        @include('landing.partials.icone', ['nom' => $m['icone'], 'classe' => 'lp-icone lp-icone--s'])
+                        {{ $m['libelle'] }}
+                    </li>
+                @endforeach
+            </ul>
 
             <svg class="lp-hero__courbe" viewBox="0 0 320 120" aria-hidden="true">
                 <path data-hero="courbe" pathLength="1" d="M4 100C60 110 90 40 150 60s70 50 110 20 30-60 56-70" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
