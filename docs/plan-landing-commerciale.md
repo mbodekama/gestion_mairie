@@ -45,7 +45,7 @@ en **page commerciale** qui :
 | 1 | Navbar (Login / Register) | Logo + liens (Fonctionnalités · Démo · Le développeur · FAQ) ; bouton contour **« Espace agent »**, bouton plein **« Demander une démo »**. Pas d'inscription libre. |
 | 2 | Hero + smartphone | Titre 3 lignes avec mot souligné orange (ex. « La fiscalité de votre commune, enfin **maîtrisée** ») ; CTA démo + « Voir la démo » ; visuel = vraie capture du tableau de bord (laptop + téléphone). |
 | 3 | Bandeau bleu de chiffres | Chiffres **réels** : 9 modules, nb de permissions/rôles, régions/communes du référentiel, 100 % web. |
-| 4 | Atouts 3 colonnes | Problème → solution : recensement, émission automatique selon barème, recouvrement traçable. |
+| 4 | Atouts 3 colonnes | **Refondu en « Le parcours fiscal »** (`docs/refonte_section_parcours_fiscal.md`) : panneau bleu nuit, 3 étapes alternées reliées par un fil conducteur au défilement, garanties en bandeau typographique. |
 | 5 | Carte + pastilles | Carte de Côte d'Ivoire en pointillés, pastilles sur les communes : « Déployable dans toute collectivité ». |
 | 6 | (nouveau) | Grille des 9 modules métier, restylée. |
 | 7 | Communauté | **Démo vidéo** de l'application + **frise du vibe coding** (du premier commit du 09/06/2026 à aujourd'hui, jalons réels tirés de l'historique git). |
@@ -88,6 +88,7 @@ en **page commerciale** qui :
 5. ✅ **Finitions** : animations, responsive, accessibilité, performance.
    - ✅ Hero animé au GSAP (`resources/js/landing-hero.js`), selon
      `docs/cahier_animation_hero_regie_fiscale_locale.md` (phases 1 et 2 ; phase 3 non engagée).
+   - ✅ Section « Le parcours fiscal » (`resources/js/landing-parcours.js`, GSAP + ScrollTrigger).
 6. **Recette** sur `sys-gestion.localhost`, puis commit.
 
 ## Contenus à fournir

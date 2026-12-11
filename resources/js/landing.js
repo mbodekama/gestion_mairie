@@ -1,15 +1,19 @@
 /*
  * Page commerciale « Régie Fiscale Locale » — comportements légers.
- * - hero : chorégraphie d'entrée GSAP (seule dépendance, voir landing-hero.js) ;
+ * - hero et parcours fiscal : chorégraphies GSAP (landing-hero.js, landing-parcours.js) ;
  * - navbar : fond au défilement, menu mobile, lien actif selon la section visible ;
  * - révélation des éléments [data-lp-reveal] à l'entrée dans l'écran.
  */
 import { animerHero } from './landing-hero.js';
+import { animerParcours } from './landing-parcours.js';
 
 document.documentElement.classList.add('lp-js');
 
 /* ---------- Hero : chorégraphie d'entrée (GSAP) ---------- */
 animerHero();
+
+/* ---------- Parcours fiscal : révélations au défilement (GSAP + ScrollTrigger) ---------- */
+animerParcours();
 
 const nav = document.querySelector('[data-lp-nav]');
 const toggle = document.querySelector('[data-lp-nav-toggle]');
