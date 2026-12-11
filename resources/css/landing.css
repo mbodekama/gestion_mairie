@@ -286,6 +286,28 @@ body.lp {
     pointer-events: none;
 }
 
+/* Variante dessinée en SVG inline (hero) : même tracé, animable au stroke-dashoffset. */
+.lp-souligne--trace::after {
+    content: none;
+}
+
+.lp-souligne__trait {
+    position: absolute;
+    left: -0.1em;
+    bottom: -0.12em;
+    width: calc(100% + 0.2em);
+    height: 0.32em;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.lp-souligne__trait path {
+    fill: none;
+    stroke: var(--lp-accent, #f06a2a);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
 /* ---------- Boutons ---------- */
 .lp-btn {
     display: inline-flex;
@@ -338,6 +360,15 @@ body.lp {
 
 .lp-btn--texte:hover {
     color: var(--lp-primaire) !important;
+}
+
+.lp-btn--fleche .lp-icone {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lp-btn--fleche:hover .lp-icone,
+.lp-btn--fleche:focus-visible .lp-icone {
+    transform: translateX(5px);
 }
 
 /* ---------- Logo ---------- */
@@ -651,6 +682,22 @@ body.lp {
     position: relative;
 }
 
+/* Chaque ligne du titre est révélée depuis le bas de son masque.
+   Le masque est un clip-path élargi (aucun effet sur la mise en page) : il ne
+   coupe que sous la ligne, en laissant la place du trait orange et de l'éclat
+   bleu. Il n'est actif que pendant l'animation (.is-masque). */
+.lp-hero__masque {
+    display: block;
+}
+
+.lp-hero__titre.is-masque .lp-hero__masque {
+    clip-path: inset(-0.6em -0.4em -0.32em -0.4em);
+}
+
+.lp-hero__ligne {
+    display: inline-block;
+}
+
 .lp-eclat-ancre {
     position: relative;
 }
@@ -684,6 +731,22 @@ body.lp {
     border-radius: 50%;
     background: #2bb673;
     box-shadow: 0 0 0 4px rgba(43, 182, 115, 0.18);
+    position: relative;
+}
+
+.lp-badge__point::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(43, 182, 115, 0.45);
+    animation: lp-halo-point 4.2s ease-out 2.4s infinite;
+    opacity: 0;
+}
+
+@keyframes lp-halo-point {
+    0% { transform: scale(1); opacity: 0.55; }
+    35%, 100% { transform: scale(3.2); opacity: 0; }
 }
 
 .lp-hero__actions {
@@ -716,6 +779,34 @@ body.lp {
     position: relative;
     isolation: isolate;
     padding: 2.5rem 0 3.5rem 1.5rem;
+}
+
+/* Halo bleu pâle derrière la maquette (respiration lente pilotée par GSAP). */
+.lp-hero__halo {
+    position: absolute;
+    inset: -8% -6% 0 4%;
+    z-index: -2;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(20, 87, 214, 0.13), rgba(20, 87, 214, 0.05) 55%, transparent);
+    pointer-events: none;
+}
+
+/* Ombre portée diffuse sous l'écran (statique : seuls opacité et échelle varient). */
+.lp-hero__ombre {
+    position: absolute;
+    left: 10%;
+    right: 4%;
+    bottom: 1.6rem;
+    z-index: -1;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(16, 32, 72, 0.22), transparent);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+.lp-ecran-scene {
+    position: relative;
 }
 
 .lp-ecran {
@@ -944,6 +1035,18 @@ body.lp {
     .lp-hero__eclat {
         display: none;
     }
+}
+
+/* Chorégraphie GSAP active : les flottements CSS de repli sont coupés
+   (GSAP pilote alors les transforms). */
+.lp-hero.is-anime .lp-pastille-info {
+    animation: none;
+}
+
+/* Attente de GSAP : posée dans <head>, retirée dès que la timeline a fixé
+   ses états de départ (ou au bout de 2,5 s si le script ne se charge pas). */
+.lp-hero-attente .lp-hero [data-hero] {
+    visibility: hidden;
 }
 
 /* ---------- Bandeau de chiffres ---------- */

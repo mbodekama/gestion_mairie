@@ -86,6 +86,8 @@ en **page commerciale** qui :
 3. ✅ **Visuels** : captures, carte, vidéo de démo, frise.
 4. ✅ **Formulaire de démo** : base, validation, service, e-mail, tests.
 5. ✅ **Finitions** : animations, responsive, accessibilité, performance.
+   - ✅ Hero animé au GSAP (`resources/js/landing-hero.js`), selon
+     `docs/cahier_animation_hero_regie_fiscale_locale.md` (phases 1 et 2 ; phase 3 non engagée).
 6. **Recette** sur `sys-gestion.localhost`, puis commit.
 
 ## Contenus à fournir

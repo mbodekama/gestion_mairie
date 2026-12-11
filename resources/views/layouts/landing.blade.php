@@ -32,7 +32,16 @@
     <link rel="preload" href="{{ asset('assets/landing/fonts/outfit-latin-300-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     {{-- Active les animations d'apparition avant le premier rendu (évite un clignotement). --}}
-    <script>document.documentElement.classList.add('lp-js');</script>
+    {{-- Hero : masque les éléments animés le temps que GSAP pose ses états de départ.
+         Filet de sécurité : tout réapparaît au bout de 2,5 s si le script ne s'exécute pas. --}}
+    <script>
+        (function (h) {
+            h.classList.add('lp-js');
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            h.classList.add('lp-hero-attente');
+            setTimeout(function () { h.classList.remove('lp-hero-attente'); }, 2500);
+        })(document.documentElement);
+    </script>
 
     @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>
