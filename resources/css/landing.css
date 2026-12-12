@@ -1083,53 +1083,144 @@ body.lp {
     visibility: hidden;
 }
 
-/* ---------- Bandeau de chiffres ---------- */
+/* ---------- Chiffres clés ----------
+   Bandeau compact au bleu de la marque, cartes translucides encadrées par deux équerres orange. */
 .lp-chiffres {
-    padding-block: clamp(2rem, 4vw, 2.75rem);
+    --ch-accent: #ff9a5c;
+    padding-block: clamp(1.5rem, 3vw, 2.1rem);
     background: var(--lp-primaire);
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.lp-chiffres__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.88rem;
+}
+
+.lp-chiffres .lp-chiffres__titre {
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 600;
     color: var(--lp-blanc);
 }
 
 .lp-chiffres__liste {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
 }
 
-.lp-chiffres__item {
+.lp-chiffres__liste > li {
+    display: grid;
+}
+
+/* Le survol porte sur la carte, pas sur le <li> (déjà animé par la révélation). */
+.lp-chiffre {
+    position: relative;
+    padding: 1.05rem 1.35rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.07);
+    transition: transform var(--lp-transition), background-color var(--lp-transition), border-color var(--lp-transition);
+}
+
+.lp-chiffre::before,
+.lp-chiffre::after {
+    content: '';
+    position: absolute;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--ch-accent);
+    pointer-events: none;
+    transition: width var(--lp-transition), height var(--lp-transition);
+}
+
+.lp-chiffre::before {
+    top: 0.5rem;
+    left: 0.5rem;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 0.35rem;
+}
+
+.lp-chiffre::after {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    border-top: 0;
+    border-left: 0;
+    border-bottom-right-radius: 0.35rem;
+}
+
+.lp-chiffre__libelle {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.85rem;
-    padding: 0.5rem 1rem;
+    gap: 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lp-blanc);
 }
 
-.lp-chiffres__item + .lp-chiffres__item {
-    border-left: 1px solid rgba(255, 255, 255, 0.28);
+.lp-chiffre__libelle .lp-icone {
+    color: var(--ch-accent);
 }
 
-.lp-chiffres__n {
-    font-size: clamp(2.25rem, 4vw, 3rem);
-    font-weight: 400;
+.lp .lp-chiffre__n {
+    margin-block: 0.4rem 0.3rem;
+    font-size: clamp(2.1rem, 3.4vw, 2.6rem);
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+    color: var(--lp-blanc);
 }
 
-.lp-chiffres__l {
-    font-size: 0.85rem;
-    font-weight: 400;
-    line-height: 1.35;
-    color: rgba(255, 255, 255, 0.92);
+.lp-chiffre__desc {
+    font-size: 0.9rem;
+    line-height: 1.4;
 }
 
-@media (max-width: 760px) {
-    .lp-chiffres__liste {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 1.25rem;
+@media (hover: hover) {
+    .lp-chiffre:hover {
+        transform: translateY(-0.3rem);
+        border-color: rgba(255, 255, 255, 0.34);
+        background: rgba(255, 255, 255, 0.12);
     }
 
-    .lp-chiffres__item:nth-child(3) {
-        border-left: 0;
+    .lp-chiffre:hover::before,
+    .lp-chiffre:hover::after {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+}
+
+@media (max-width: 960px) {
+    .lp-chiffres__liste {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .lp-chiffres__liste {
+        gap: 0.8rem;
+    }
+
+    .lp-chiffre {
+        padding: 0.95rem 1rem 1.05rem;
+    }
+
+    .lp-chiffre__libelle {
+        gap: 0.45rem;
+        font-size: 0.72rem;
+    }
+
+    .lp-chiffre__desc {
+        font-size: 0.84rem;
     }
 }
 
@@ -2112,72 +2203,154 @@ body.lp {
     }
 }
 
-/* ---------- Modules ---------- */
+/* ---------- Modules ----------
+   L'icône est mise en scène sur un grand socle teinté ; le texte est posé dessous. */
 .lp-modules {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.25rem, 4vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .lp-module {
+    --socle: #e3edff;
     display: grid;
     align-content: start;
-    gap: 0.75rem;
-    padding: 1.75rem;
-    border: 1px solid var(--lp-bordure);
-    border-radius: var(--lp-rayon-m);
-    background: var(--lp-blanc);
-    transition: transform var(--lp-transition), box-shadow var(--lp-transition), border-color var(--lp-transition);
+    gap: 1.35rem;
 }
 
-.lp-module:hover {
-    transform: translateY(-0.35rem);
-    border-color: transparent;
-    box-shadow: var(--lp-ombre-douce);
+/* Teintes en diagonale, reprises de la palette (bleu, orange, vert). */
+.lp-module:nth-child(9n + 2),
+.lp-module:nth-child(9n + 6),
+.lp-module:nth-child(9n + 7) {
+    --socle: #ffe9dd;
 }
 
-.lp-module__icone {
-    display: inline-grid;
+.lp-module:nth-child(9n + 3),
+.lp-module:nth-child(9n + 4),
+.lp-module:nth-child(9n + 8) {
+    --socle: #dcf3e8;
+}
+
+.lp-module__socle {
+    position: relative;
+    display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 0.4rem;
-    border-radius: 0.9rem;
-    background: var(--lp-primaire-pale);
-    color: var(--lp-primaire);
-    transition: background-color var(--lp-transition), color var(--lp-transition);
+    height: clamp(12rem, 18vw, 14rem);
+    border-radius: 1.75rem;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%),
+        var(--socle);
 }
 
-.lp-module:hover .lp-module__icone {
-    background: var(--lp-primaire);
-    color: var(--lp-blanc);
+/* Ombre au sol : se resserre quand l'icône s'élève au survol. */
+.lp-module__socle::after {
+    content: '';
+    position: absolute;
+    bottom: 13%;
+    left: 50%;
+    width: 7rem;
+    height: 1rem;
+    margin-left: -3.5rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(23, 26, 33, 0.22), transparent);
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease;
 }
 
 .lp-module__img {
-    width: 3.5rem;
-    height: 3.5rem;
+    position: relative;
+    z-index: 1;
+    width: 8.5rem;
+    height: 8.5rem;
     object-fit: contain;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lp-module__icone {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 1.5rem;
+    background: var(--lp-blanc);
+    color: var(--lp-primaire);
+}
+
+.lp-module__icone .lp-icone {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+@media (hover: hover) {
+    .lp-module:hover .lp-module__img {
+        transform: translateY(-0.6rem) scale(1.07);
+    }
+
+    .lp-module:hover .lp-module__socle::after {
+        transform: scaleX(0.78);
+        opacity: 0.6;
+    }
+}
+
+.lp-module__texte {
+    display: grid;
+    gap: 0.45rem;
+    padding-inline: 0.35rem;
 }
 
 .lp-module h3 {
-    font-size: 1.08rem;
+    font-size: 1.2rem;
     font-weight: 600;
 }
 
 .lp-module p {
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     font-weight: 300;
 }
 
 @media (max-width: 900px) {
     .lp-modules {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Mobile : socle à gauche, texte à droite, pour garder une section compacte. */
 @media (max-width: 580px) {
     .lp-modules {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .lp-module {
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        align-items: center;
+        gap: 1.1rem;
+    }
+
+    .lp-module__socle {
+        height: 7.5rem;
+        border-radius: 1.35rem;
+    }
+
+    .lp-module__socle::after {
+        width: 4.5rem;
+        height: 0.7rem;
+        margin-left: -2.25rem;
+        bottom: 9%;
+    }
+
+    .lp-module__img {
+        width: 5.75rem;
+        height: 5.75rem;
+    }
+
+    .lp-module__texte {
+        padding-inline: 0;
+    }
+
+    .lp-module h3 {
+        font-size: 1.08rem;
     }
 }
 

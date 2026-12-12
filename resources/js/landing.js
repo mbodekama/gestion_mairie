@@ -92,16 +92,19 @@ if (!reduireAnimations && 'IntersectionObserver' in window) {
     const formater = new Intl.NumberFormat('fr-FR');
     const animer = (el) => {
         const cible = Number(el.dataset.lpCompteur);
-        const duree = 1200;
-        const debut = performance.now();
+        const duree = 1800;
+        // Départ décalé d'une carte à l'autre, calé sur leur apparition.
+        const debut = performance.now() + Number(el.dataset.lpCompteurDelai || 0);
         const pas = (t) => {
-            const p = Math.min((t - debut) / duree, 1);
-            const adouci = 1 - Math.pow(1 - p, 3);
+            const p = Math.min(Math.max((t - debut) / duree, 0), 1);
+            const adouci = 1 - Math.pow(1 - p, 4);
             el.textContent = formater.format(Math.round(cible * adouci));
             if (p < 1) requestAnimationFrame(pas);
         };
         requestAnimationFrame(pas);
     };
+    // Remise à zéro avant l'entrée à l'écran : la valeur finale ne clignote pas avant le décompte.
+    compteurs.forEach((el) => { el.textContent = '0'; });
     const observateurCompteurs = new IntersectionObserver(
         (entrees, obs) => {
             entrees.forEach((entree) => {

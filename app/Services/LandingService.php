@@ -64,7 +64,9 @@ class LandingService
         foreach (array_unique($candidats) as $nom) {
             $chemin = self::DOSSIER_IMAGES.'/'.$nom;
             if (is_file(public_path($chemin))) {
-                return asset($chemin);
+                // Version = date du fichier : nginx met les images en cache 30 jours,
+                // une image remplacée sous le même nom doit donc changer d'URL.
+                return asset($chemin).'?v='.filemtime(public_path($chemin));
             }
         }
 

@@ -23,13 +23,18 @@
             @foreach ($modules as $m)
                 @php($img = $landing->image($m['img']))
                 <article class="lp-module" data-lp-reveal style="--lp-delai: {{ ($loop->index % 3) * 0.08 }}s">
-                    @if ($img)
-                        <img src="{{ $img }}" alt="" class="lp-module__img" width="64" height="64" loading="lazy">
-                    @else
-                        <span class="lp-module__icone">@include('landing.partials.icone', ['nom' => $m['icone']])</span>
-                    @endif
-                    <h3>{{ $m['titre'] }}</h3>
-                    <p>{{ $m['desc'] }}</p>
+                    {{-- Socle : l'icône est le sujet principal, le texte vient dessous. --}}
+                    <div class="lp-module__socle" aria-hidden="true">
+                        @if ($img)
+                            <img src="{{ $img }}" alt="" class="lp-module__img" width="256" height="256" loading="lazy" decoding="async">
+                        @else
+                            <span class="lp-module__icone">@include('landing.partials.icone', ['nom' => $m['icone']])</span>
+                        @endif
+                    </div>
+                    <div class="lp-module__texte">
+                        <h3>{{ $m['titre'] }}</h3>
+                        <p>{{ $m['desc'] }}</p>
+                    </div>
                 </article>
             @endforeach
         </div>
